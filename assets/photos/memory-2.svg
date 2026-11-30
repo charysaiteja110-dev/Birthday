@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E1F47"/>
+      <stop offset="55%" stop-color="#B56576"/>
+      <stop offset="100%" stop-color="#F4A28C"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="420" fill="url(#sky2)"/>
+  <!-- Crescent moon & stars -->
+  <path d="M295 82 A32 32 0 1 0 332 118 A25 25 0 1 1 295 82 Z" fill="#FDF8F2" opacity="0.92"/>
+  <circle cx="95" cy="90" r="2.5" fill="#F5C96B"/>
+  <circle cx="155" cy="65" r="2" fill="#FDF8F2"/>
+  <circle cx="220" cy="110" r="2.5" fill="#F5C96B"/>
+  <circle cx="70" cy="160" r="1.8" fill="#FDF8F2"/>
+  <!-- Glowing bokeh -->
+  <circle cx="130" cy="240" r="38" fill="#F5C96B" opacity="0.18"/>
+  <circle cx="250" cy="215" r="52" fill="#FAD4C0" opacity="0.16"/>
+  <circle cx="195" cy="280" r="28" fill="#F7D6E0" opacity="0.2"/>
+  <!-- Pathway -->
+  <path d="M0 330 Q200 295 400 335 L400 420 L0 420 Z" fill="#2D182F" opacity="0.72"/>
+  <text x="200" y="395" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#FDF8F2" opacity="0.85">Replace with your photo</text>
+</svg>
+

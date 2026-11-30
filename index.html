@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Birthday Storybook — For My Sister ✨</title>
+  <meta name="description" content="A magical illustrated birthday storybook made with love." />
+
+  <!-- Google Fonts: Handwritten & Elegant Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle Paper Grain Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Global Particle Canvases (Fireflies, Petals, Cursor Sparkles) -->
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="sparkle-canvas" class="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Animated Storybook Loading Screen -->
+  <div id="storybook-loader" class="storybook-loader" role="status" aria-label="Opening storybook">
+    <div class="loader-book">
+      <div class="loader-cover"></div>
+      <div class="loader-page loader-page-1"></div>
+      <div class="loader-page loader-page-2"></div>
+      <div class="loader-sparkle">✦</div>
+    </div>
+    <p class="loader-text">Opening your storybook...</p>
+  </div>
+
+  <!-- Unobtrusive Storybook Progress Thread (Not a Navbar) -->
+  <aside class="story-progress" aria-label="Storybook chapters">
+    <div class="story-progress-line">
+      <div class="story-progress-fill" id="progress-fill"></div>
+    </div>
+    <ol class="story-stars" id="story-stars">
+      <li><a href="#chapter-1" class="story-star active" data-chapter="1" aria-label="Chapter 1: The Magic Begins"><span class="star-tooltip">I. The Magic Begins</span></a></li>
+      <li><a href="#chapter-2" class="story-star" data-chapter="2" aria-label="Chapter 2: Her Special Day"><span class="star-tooltip">II. Her Special Day</span></a></li>
+      <li><a href="#chapter-3" class="story-star" data-chapter="3" aria-label="Chapter 3: Our Little World"><span class="star-tooltip">III. Memories</span></a></li>
+      <li><a href="#chapter-4" class="story-star" data-chapter="4" aria-label="Chapter 4: A Letter From The Heart"><span class="star-tooltip">IV. The Letter</span></a></li>
+      <li><a href="#chapter-5" class="story-star" data-chapter="5" aria-label="Chapter 5: Make a Wish"><span class="star-tooltip">V. Make a Wish</span></a></li>
+      <li><a href="#chapter-6" class="story-star" data-chapter="6" aria-label="Chapter 6: Why You're Irreplaceable"><span class="star-tooltip">VI. Little Notes</span></a></li>
+      <li><a href="#chapter-7" class="story-star" data-chapter="7" aria-label="Chapter 7: The Last Page"><span class="star-tooltip">VII. The Last Page</span></a></li>
+    </ol>
+  </aside>
+
+  <!-- Elegant Floating Music & Sound Toggle -->
+  <div class="audio-controls" id="audio-controls">
+    <button
+      id="music-toggle"
+      class="audio-pill"
+      type="button"
+      aria-label="Toggle background music"
+      aria-pressed="false"
+      title="Play / Pause Music"
+    >
+      <span class="audio-icon" aria-hidden="true">♪</span>
+      <span class="audio-label" id="music-label">Music Off</span>
+    </button>
+    <button
+      id="sfx-toggle"
+      class="audio-pill audio-pill-small"
+      type="button"
+      aria-label="Toggle sound effects"
+      aria-pressed="true"
+      title="Toggle gentle sound effects"
+    >
+      <span aria-hidden="true">✦</span>
+    </button>
+  </div>
+
+  <!-- =======================================================================
+       MAIN STORYBOOK
+       ======================================================================= -->
+  <main id="storybook">
+
+    <!-- =====================================================================
+         CHAPTER 1 — THE MAGIC BEGINS
+         ===================================================================== -->
+    <section id="chapter-1" class="chapter chapter-1" data-chapter="1">
+      <div class="ch1-sky">
+        <div class="ch1-stars" id="ch1-stars" aria-hidden="true"></div>
+
+        <!-- Glowing Crescent Moon -->
+        <div class="ch1-moon parallax-layer" data-speed="0.18" aria-hidden="true">
+          <div class="moon-halo"></div>
+          <svg viewBox="0 0 140 140" class="moon-svg">
+            <defs>
+              <radialGradient id="moonGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FFFDF5" />
+                <stop offset="65%" stop-color="#F9E3B4" />
+                <stop offset="100%" stop-color="#E5B968" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M84 18 A52 52 0 1 0 124 98 A42 42 0 1 1 84 18 Z"
+              fill="url(#moonGrad)"
+            />
+          </svg>
+        </div>
+
+        <!-- Dreamy Illustrated Landscape & Flowers -->
+        <div class="ch1-landscape parallax-layer" data-speed="0.1" aria-hidden="true">
+          <svg viewBox="0 0 1440 360" preserveAspectRatio="none" class="landscape-svg">
+            <path d="M0 240 Q260 155 540 225 T1060 205 T1440 230 L1440 360 L0 360 Z" fill="#361B3B" opacity="0.7" />
+            <path d="M0 275 Q340 215 700 265 T1440 250 L1440 360 L0 360 Z" fill="#28122D" opacity="0.9" />
+            <path d="M0 310 Q420 275 860 305 T1440 295 L1440 360 L0 360 Z" fill="#1D0B22" />
+            <!-- Botanical silhouettes & glowing blossoms -->
+            <g class="botanicals">
+              <path d="M110 340 Q105 275 88 235" stroke="#5A335F" stroke-width="3" fill="none"/>
+              <circle cx="88" cy="232" r="7" fill="#F7D6E0" opacity="0.85"/>
+              <path d="M148 345 Q155 290 170 258" stroke="#5A335F" stroke-width="2.5" fill="none"/>
+              <circle cx="170" cy="255" r="5" fill="#F5C96B" opacity="0.85"/>
+              <path d="M1275 340 Q1265 270 1245 228" stroke="#5A335F" stroke-width="3" fill="none"/>
+              <circle cx="1245" cy="224" r="7" fill="#FAD4C0" opacity="0.85"/>
+              <path d="M1325 345 Q1335 285 1352 252" stroke="#5A335F" stroke-width="2.5" fill="none"/>
+              <circle cx="1352" cy="248" r="6" fill="#F7D6E0" opacity="0.85"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ch1-content">
+        <span class="chapter-kicker ch1-entrance">Chapter I • Once Upon a Starlit Night</span>
+        <h1 class="ch1-title ch1-entrance" id="ch1-subtitle">
+          A little surprise for someone special...
+        </h1>
+        <button id="open-surprise-btn" class="glow-btn ch1-entrance" type="button">
+          <span id="ch1-btn-text">Open Your Surprise ✨</span>
+        </button>
+      </div>
+
+      <!-- Torn Paper Transition into Chapter 2 -->
+      <div class="torn-edge torn-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path
+            d="M0,45 L48,62 L96,38 L144,58 L192,40 L250,66 L310,35 L368,55 L425,42 L485,68 L545,36 L605,58 L665,39 L725,64 L785,34 L845,56 L905,40 L965,67 L1025,37 L1085,59 L1145,41 L1205,65 L1265,36 L1325,57 L1385,42 L1440,60 L1440,90 L0,90 Z"
+            fill="#FDF8F2"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPTER 2 — HER SPECIAL DAY
+         ===================================================================== -->
+    <section id="chapter-2" class="chapter chapter-2" data-chapter="2">
+      <!-- Floating Balloons & Butterflies (Parallax) -->
+      <div class="ch2-decorations" aria-hidden="true">
+        <svg class="balloon balloon-1 parallax-layer" data-speed="-0.15" viewBox="0 0 90 150">
+          <ellipse cx="45" cy="52" rx="34" ry="42" fill="#F7D6E0" stroke="#C98A9E" stroke-width="1.5"/>
+          <ellipse cx="34" cy="36" rx="8" ry="14" fill="#FFF" opacity="0.45" transform="rotate(-20 34 36)"/>
+          <path d="M45 94 L40 101 L50 101 Z" fill="#C98A9E"/>
+          <path d="M45 101 Q38 122 48 145" stroke="#B56576" stroke-width="1.5" fill="none"/>
+        </svg>
+        <svg class="balloon balloon-2 parallax-layer" data-speed="-0.22" viewBox="0 0 90 150">
+          <ellipse cx="45" cy="52" rx="32" ry="40" fill="#FAD4C0" stroke="#E5A93C" stroke-width="1.5"/>
+          <ellipse cx="34" cy="36" rx="7" ry="12" fill="#FFF" opacity="0.45" transform="rotate(-20 34 36)"/>
+          <path d="M45 92 L40 99 L50 99 Z" fill="#E5A93C"/>
+          <path d="M45 99 Q54 122 43 145" stroke="#C98A9E" stroke-width="1.5" fill="none"/>
+        </svg>
+        <svg class="balloon balloon-3 parallax-layer" data-speed="-0.12" viewBox="0 0 90 150">
+          <ellipse cx="45" cy="52" rx="30" ry="38" fill="#D8C8E8" stroke="#9E8FB2" stroke-width="1.5"/>
+          <ellipse cx="34" cy="36" rx="7" ry="12" fill="#FFF" opacity="0.45" transform="rotate(-20 34 36)"/>
+          <path d="M45 90 L40 97 L50 97 Z" fill="#9E8FB2"/>
+          <path d="M45 97 Q39 120 46 145" stroke="#9E8FB2" stroke-width="1.5" fill="none"/>
+        </svg>
+
+        <!-- Illustrated Butterflies -->
+        <svg class="butterfly butterfly-1" viewBox="0 0 60 50">
+          <path d="M30 25 C12 2, 2 22, 30 28 C6 34, 15 48, 30 32 Z" fill="#C98A9E" opacity="0.8"/>
+          <path d="M30 25 C48 2, 58 22, 30 28 C54 34, 45 48, 30 32 Z" fill="#F5C96B" opacity="0.85"/>
+        </svg>
+        <svg class="butterfly butterfly-2" viewBox="0 0 60 50">
+          <path d="M30 25 C12 2, 2 22, 30 28 C6 34, 15 48, 30 32 Z" fill="#9E8FB2" opacity="0.8"/>
+          <path d="M30 25 C48 2, 58 22, 30 28 C54 34, 45 48, 30 32 Z" fill="#FAD4C0" opacity="0.9"/>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="birthday-card-unfold" id="birthday-card">
+          <div class="card-floral-corner card-floral-tl" aria-hidden="true">✿</div>
+          <div class="card-floral-corner card-floral-tr" aria-hidden="true">✿</div>
+
+          <p class="chapter-eyebrow" id="ch2-eyebrow">Chapter Two • Her Special Day</p>
+          <h2 class="ch2-heading">
+            <span id="ch2-prefix">Happy Birthday,</span>
+            <span class="highlight-name" id="ch2-name">AKKA!</span>
+          </h2>
+          <p class="ch2-subtext" id="ch2-subtext">
+            Today is all about the beautiful soul you are.
+          </p>
+          <div class="card-divider" aria-hidden="true">
+            <span></span><i>✦</i><span></span>
+          </div>
+          <p class="ch2-note" id="ch2-note"></p>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span>Turn the page</span>
+          <div class="scroll-hint-arrow">↓</div>
+        </div>
+      </div>
+
+      <!-- Torn Paper Transition into Chapter 3 -->
+      <div class="torn-edge torn-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path
+            d="M0,38 L62,62 L120,34 L185,56 L245,38 L312,64 L375,36 L440,58 L505,40 L570,65 L635,35 L700,59 L765,37 L830,62 L895,35 L960,57 L1025,40 L1090,66 L1155,36 L1220,58 L1285,39 L1350,62 L1440,42 L1440,90 L0,90 Z"
+            fill="#F6EDE2"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPTER 3 — OUR LITTLE WORLD OF MEMORIES
+         ===================================================================== -->
+    <section id="chapter-3" class="chapter chapter-3" data-chapter="3">
+      <div class="container">
+        <header class="chapter-header reveal-up">
+          <p class="chapter-eyebrow" id="ch3-eyebrow">Chapter Three • Our Little World</p>
+          <h2 class="chapter-title" id="ch3-heading">Memories Woven in Gold</h2>
+          <p class="chapter-intro" id="ch3-intro"></p>
+        </header>
+
+        <!-- Organic Polaroid Scrapbook -->
+        <div class="scrapbook-canvas" id="scrapbook-polaroids">
+          <!-- Populated dynamically from STORY_CONFIG.chapter3.memories -->
+        </div>
+
+        <!-- Vintage Film Strip -->
+        <div class="film-strip-wrapper reveal-up">
+          <p class="film-strip-label">✦ Little Frames of Us ✦</p>
+          <div class="film-strip" id="film-strip">
+            <!-- Populated dynamically from STORY_CONFIG.chapter3.filmStrip -->
+          </div>
+        </div>
+
+        <!-- Memory Timeline -->
+        <div class="memory-timeline" id="memory-timeline">
+          <!-- Populated dynamically from STORY_CONFIG.chapter3.timeline -->
+        </div>
+      </div>
+
+      <!-- Torn Paper Transition into Chapter 4 -->
+      <div class="torn-edge torn-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path
+            d="M0,50 L70,32 L140,58 L210,36 L280,62 L350,34 L420,56 L490,38 L560,64 L630,35 L700,59 L770,37 L840,61 L910,33 L980,55 L1050,39 L1120,63 L1190,35 L1260,57 L1330,38 L1400,60 L1440,46 L1440,90 L0,90 Z"
+            fill="#2D182F"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPTER 4 — A LETTER FROM THE HEART
+         ===================================================================== -->
+    <section id="chapter-4" class="chapter chapter-4" data-chapter="4">
+      <div class="ch4-ambient-glow" aria-hidden="true"></div>
+      <div class="container">
+        <header class="chapter-header light reveal-up">
+          <p class="chapter-eyebrow" id="ch4-eyebrow">Chapter Four • A Letter From The Heart</p>
+          <h2 class="chapter-title" id="ch4-heading">Sealed With Love</h2>
+          <p class="chapter-intro" id="ch4-prompt">Tap the wax seal to open your letter</p>
+        </header>
+
+        <div class="letter-stage">
+          <!-- Interactive Envelope -->
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <button
+              class="envelope"
+              id="envelope-btn"
+              type="button"
+              aria-label="Open birthday letter"
+              aria-expanded="false"
+            >
+              <div class="envelope-back"></div>
+              <div class="envelope-letter-preview">
+                <span>For Akka...</span>
+              </div>
+              <div class="envelope-flap"></div>
+              <div class="envelope-front"></div>
+              <div class="wax-seal" id="wax-seal">
+                <span>♥</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Revealed Handwritten Letter -->
+          <article class="letter-paper" id="letter-paper" aria-live="polite" hidden>
+            <div class="letter-paper-inner">
+              <p class="letter-greeting" id="letter-greeting"></p>
+              <div class="letter-body" id="letter-body"></div>
+              <p class="letter-closing" id="letter-closing"></p>
+              <p class="letter-signoff" id="letter-signoff"></p>
+
+              <div class="letter-actions">
+                <button id="replay-letter-btn" class="soft-btn" type="button">
+                  Replay Letter ↻
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Torn Paper Transition into Chapter 5 -->
+      <div class="torn-edge torn-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path
+            d="M0,42 L65,64 L130,36 L195,58 L260,34 L325,62 L390,37 L455,60 L520,35 L585,63 L650,38 L715,61 L780,34 L845,59 L910,36 L975,64 L1040,38 L1105,58 L1170,35 L1235,62 L1300,39 L1365,60 L1440,40 L1440,90 L0,90 Z"
+            fill="#FDF8F2"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPTER 5 — MAKE A WISH
+         ===================================================================== -->
+    <section id="chapter-5" class="chapter chapter-5" data-chapter="5">
+      <div class="container">
+        <header class="chapter-header reveal-up">
+          <p class="chapter-eyebrow" id="ch5-eyebrow">Chapter Five • Make a Wish</p>
+          <h2 class="chapter-title" id="ch5-heading">Close Your Eyes & Wish</h2>
+          <p class="chapter-intro" id="ch5-subtext">The candles are lit, waiting for your wish...</p>
+        </header>
+
+        <div class="cake-stage">
+          <!-- Floral Halo & Animated Birthday Cake -->
+          <div class="cake-illustration" id="cake-illustration">
+            <svg viewBox="0 0 360 320" class="cake-svg" role="img" aria-label="Illustrated birthday cake with glowing candles">
+              <!-- Plate & Shadow -->
+              <ellipse cx="180" cy="272" rx="140" ry="22" fill="#E8D8D0" opacity="0.6"/>
+              <ellipse cx="180" cy="264" rx="128" ry="18" fill="#FFFDF9" stroke="#D9C3B8" stroke-width="2"/>
+
+              <!-- Surrounding Flowers -->
+              <g class="cake-flowers">
+                <circle cx="62" cy="262" r="12" fill="#F7D6E0"/>
+                <circle cx="62" cy="262" r="5" fill="#F5C96B"/>
+                <circle cx="82" cy="272" r="9" fill="#FAD4C0"/>
+                <circle cx="82" cy="272" r="3.5" fill="#C98A9E"/>
+                <circle cx="298" cy="262" r="12" fill="#D8C8E8"/>
+                <circle cx="298" cy="262" r="5" fill="#F5C96B"/>
+                <circle cx="278" cy="273" r="9" fill="#F7D6E0"/>
+                <circle cx="278" cy="273" r="3.5" fill="#C98A9E"/>
+              </g>
+
+              <!-- Bottom Tier -->
+              <rect x="85" y="182" width="190" height="76" rx="14" fill="#F7D6E0" stroke="#C98A9E" stroke-width="2"/>
+              <path d="M85 196 Q108 214 132 196 T180 196 T228 196 T275 196 L275 182 L85 182 Z" fill="#FFFDF8"/>
+              <!-- Dots on Bottom Tier -->
+              <circle cx="115" cy="230" r="3.5" fill="#F5C96B"/>
+              <circle cx="148" cy="238" r="3.5" fill="#B56576"/>
+              <circle cx="180" cy="230" r="3.5" fill="#F5C96B"/>
+              <circle cx="212" cy="238" r="3.5" fill="#B56576"/>
+              <circle cx="245" cy="230" r="3.5" fill="#F5C96B"/>
+
+              <!-- Top Tier -->
+              <rect x="115" y="122" width="130" height="62" rx="12" fill="#FAD4C0" stroke="#C98A9E" stroke-width="2"/>
+              <path d="M115 136 Q135 150 155 136 T195 136 T245 136 L245 122 L115 122 Z" fill="#FFFDF8"/>
+
+              <!-- Candles -->
+              <g class="candles">
+                <!-- Left Candle -->
+                <rect x="142" y="82" width="10" height="40" rx="4" fill="#D8C8E8" stroke="#9E8FB2" stroke-width="1.2"/>
+                <line x1="147" y1="82" x2="147" y2="74" stroke="#3E1F47" stroke-width="1.8"/>
+                <!-- Center Candle -->
+                <rect x="175" y="72" width="10" height="50" rx="4" fill="#F5C96B" stroke="#C98A9E" stroke-width="1.2"/>
+                <line x1="180" y1="72" x2="180" y2="64" stroke="#3E1F47" stroke-width="1.8"/>
+                <!-- Right Candle -->
+                <rect x="208" y="82" width="10" height="40" rx="4" fill="#F7D6E0" stroke="#C98A9E" stroke-width="1.2"/>
+                <line x1="213" y1="82" x2="213" y2="74" stroke="#3E1F47" stroke-width="1.8"/>
+              </g>
+
+              <!-- Flames -->
+              <g class="candle-flames" id="candle-flames">
+                <g class="flame-group" transform="translate(147, 68)">
+                  <circle cx="0" cy="-2" r="14" fill="#F5C96B" opacity="0.28"/>
+                  <path d="M0 -14 C6 -5, 6 3, 0 5 C-6 3, -6 -5, 0 -14 Z" fill="#F5A623"/>
+                  <path d="M0 -9 C3 -3, 3 2, 0 3 C-3 2, -3 -3, 0 -9 Z" fill="#FFF6C4"/>
+                </g>
+                <g class="flame-group" transform="translate(180, 58)">
+                  <circle cx="0" cy="-2" r="16" fill="#F5C96B" opacity="0.32"/>
+                  <path d="M0 -15 C7 -5, 7 3, 0 6 C-7 3, -7 -5, 0 -15 Z" fill="#F5A623"/>
+                  <path d="M0 -10 C3.5 -3, 3.5 2, 0 3.5 C-3.5 2, -3.5 -3, 0 -10 Z" fill="#FFF6C4"/>
+                </g>
+                <g class="flame-group" transform="translate(213, 68)">
+                  <circle cx="0" cy="-2" r="14" fill="#F5C96B" opacity="0.28"/>
+                  <path d="M0 -14 C6 -5, 6 3, 0 5 C-6 3, -6 -5, 0 -14 Z" fill="#F5A623"/>
+                  <path d="M0 -9 C3 -3, 3 2, 0 3 C-3 2, -3 -3, 0 -9 Z" fill="#FFF6C4"/>
+                </g>
+              </g>
+
+              <!-- Smoke Wisps (shown when blown out) -->
+              <g class="candle-smoke" id="candle-smoke">
+                <path d="M147 72 Q142 56 150 44 T146 24" stroke="#B7A9B8" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M180 62 Q186 46 177 32 T183 14" stroke="#B7A9B8" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M213 72 Q208 56 216 44 T211 24" stroke="#B7A9B8" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="wish-controls">
+            <button id="make-wish-btn" class="glow-btn wish-btn" type="button">
+              Make a Wish ✨
+            </button>
+          </div>
+
+          <div class="wish-reveal" id="wish-reveal" hidden>
+            <h3 class="wish-reveal-title" id="wish-reveal-title"></h3>
+            <p class="wish-reveal-msg" id="wish-reveal-msg"></p>
+            <button id="relight-btn" class="soft-btn dark" type="button">
+              Relight Candles ↻
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Torn Paper Transition into Chapter 6 -->
+      <div class="torn-edge torn-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path
+            d="M0,48 L60,34 L125,60 L190,38 L255,64 L320,35 L385,57 L450,39 L515,63 L580,34 L645,58 L710,36 L775,62 L840,37 L905,59 L970,35 L1035,61 L1100,38 L1165,63 L1230,36 L1295,58 L1360,39 L1440,56 L1440,90 L0,90 Z"
+            fill="#F3E7EE"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPTER 6 — WHY YOU'RE IRREPLACEABLE
+         ===================================================================== -->
+    <section id="chapter-6" class="chapter chapter-6" data-chapter="6">
+      <div class="container">
+        <header class="chapter-header reveal-up">
+          <p class="chapter-eyebrow" id="ch6-eyebrow">Chapter Six • Why You're Irreplaceable</p>
+          <h2 class="chapter-title" id="ch6-heading">Little Notes About You</h2>
+          <p class="chapter-intro" id="ch6-subtext"></p>
+        </header>
+
+        <div class="sticky-notes-board" id="sticky-notes-board">
+          <!-- Populated dynamically from STORY_CONFIG.chapter6.reasons -->
+        </div>
+      </div>
+
+      <!-- Torn Paper Transition into Chapter 7 -->
+      <div class="torn-edge torn-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path
+            d="M0,36 L72,62 L144,38 L216,60 L288,35 L360,59 L432,37 L504,63 L576,34 L648,58 L720,38 L792,64 L864,35 L936,57 L1008,39 L1080,62 L1152,36 L1224,59 L1296,37 L1368,61 L1440,42 L1440,90 L0,90 Z"
+            fill="#3E1F47"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPTER 7 — THE LAST PAGE
+         ===================================================================== -->
+    <section id="chapter-7" class="chapter chapter-7" data-chapter="7">
+      <!-- Breathtaking Sunset Landscape -->
+      <div class="ch7-sunset-bg" aria-hidden="true">
+        <div class="ch7-stars" id="ch7-stars"></div>
+        <div class="ch7-sun parallax-layer" data-speed="0.14"></div>
+        <svg viewBox="0 0 1440 420" preserveAspectRatio="none" class="ch7-silhouette-svg">
+          <path d="M0 290 Q320 240 680 285 T1440 265 L1440 420 L0 420 Z" fill="#4A2146" opacity="0.75"/>
+          <path d="M0 330 Q420 295 860 330 T1440 315 L1440 420 L0 420 Z" fill="#2A112D"/>
+          <!-- Sister Silhouette admiring the sunset -->
+          <g transform="translate(1030, 222)" fill="#1E0B22">
+            <circle cx="25" cy="14" r="10"/>
+            <path d="M16 14 Q10 26 14 38 Q22 30 28 38 Q34 26 28 14 Z"/>
+            <path d="M18 32 L12 88 L38 88 L32 32 Z"/>
+            <rect x="20" y="88" width="4" height="22"/>
+            <rect x="27" y="88" width="4" height="22"/>
+          </g>
+          <!-- Wildflowers along the ridge -->
+          <g stroke="#2A112D" stroke-width="2" fill="none">
+            <path d="M140 365 Q134 325 148 298"/><circle cx="148" cy="294" r="5" fill="#FAD4C0" stroke="none"/>
+            <path d="M185 372 Q192 332 178 308"/><circle cx="178" cy="304" r="4" fill="#F5C96B" stroke="none"/>
+            <path d="M1260 360 Q1254 322 1268 298"/><circle cx="1268" cy="294" r="5" fill="#F7D6E0" stroke="none"/>
+          </g>
+        </svg>
+
+        <!-- Glowing Sunset Butterflies -->
+        <svg class="butterfly butterfly-sunset-1" viewBox="0 0 60 50">
+          <path d="M30 25 C12 2, 2 22, 30 28 C6 34, 15 48, 30 32 Z" fill="#F5C96B" opacity="0.9"/>
+          <path d="M30 25 C48 2, 58 22, 30 28 C54 34, 45 48, 30 32 Z" fill="#FAD4C0" opacity="0.9"/>
+        </svg>
+        <svg class="butterfly butterfly-sunset-2" viewBox="0 0 60 50">
+          <path d="M30 25 C12 2, 2 22, 30 28 C6 34, 15 48, 30 32 Z" fill="#F7D6E0" opacity="0.85"/>
+          <path d="M30 25 C48 2, 58 22, 30 28 C54 34, 45 48, 30 32 Z" fill="#F5C96B" opacity="0.85"/>
+        </svg>
+      </div>
+
+      <div class="container ch7-content">
+        <p class="chapter-eyebrow light" id="ch7-eyebrow">The Final Page</p>
+        <blockquote class="ch7-quote reveal-up" id="ch7-quote">
+          You deserve every beautiful thing this world has to offer.
+        </blockquote>
+
+        <h2 class="ch7-birthday reveal-up">
+          Happy Birthday, <span class="highlight-name" id="ch7-nickname">Piggyy</span>!
+        </h2>
+        <p class="ch7-closing reveal-up" id="ch7-closing">
+          Keep smiling, keep shining. You're truly amazing.
+        </p>
+
+        <!-- Interactive Gift Box -->
+        <div class="gift-stage reveal-up">
+          <p class="gift-prompt" id="gift-prompt">Tap the gift box for one last secret</p>
+          <button
+            id="gift-box-btn"
+            class="gift-box"
+            type="button"
+            aria-label="Open secret birthday gift"
+            aria-expanded="false"
+          >
+            <div class="gift-lid">
+              <div class="gift-bow"></div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+            </div>
+          </button>
+
+          <div class="secret-gift-card" id="secret-gift-card" hidden>
+            <h3 id="secret-gift-title"></h3>
+            <p id="secret-gift-message"></p>
+            <p class="secret-gift-sig" id="secret-gift-sig"></p>
+          </div>
+        </div>
+
+        <button id="replay-story-btn" class="glow-btn replay-btn" type="button">
+          Replay Your Surprise ↻
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Libraries (GSAP + ScrollTrigger + Canvas Confetti) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Modular Storybook Scripts -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
+

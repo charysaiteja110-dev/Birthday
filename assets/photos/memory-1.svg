@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAD4C0"/>
+      <stop offset="55%" stop-color="#F7D6E0"/>
+      <stop offset="100%" stop-color="#D8C8E8"/>
+    </linearGradient>
+    <radialGradient id="sun1" cx="50%" cy="42%" r="32%">
+      <stop offset="0%" stop-color="#FFF5D6"/>
+      <stop offset="60%" stop-color="#F5C96B" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F5C96B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="420" fill="url(#sky1)"/>
+  <circle cx="200" cy="175" r="120" fill="url(#sun1)"/>
+  <circle cx="200" cy="175" r="46" fill="#FFF7DF" opacity="0.9"/>
+  <!-- Soft hills -->
+  <path d="M0 290 Q110 245 220 285 T400 270 L400 420 L0 420 Z" fill="#C98A9E" opacity="0.45"/>
+  <path d="M0 325 Q130 285 260 320 T400 310 L400 420 L0 420 Z" fill="#9E8FB2" opacity="0.55"/>
+  <path d="M0 365 Q160 340 310 368 T400 355 L400 420 L0 420 Z" fill="#3E1F47" opacity="0.78"/>
+  <!-- Two silhouettes / lanterns -->
+  <circle cx="140" cy="120" r="3" fill="#FFF8E7"/>
+  <circle cx="275" cy="95" r="2.5" fill="#FFF8E7"/>
+  <circle cx="315" cy="150" r="2" fill="#FFF8E7"/>
+  <!-- Wildflowers -->
+  <g stroke="#F7D6E0" stroke-width="2" fill="none" opacity="0.85">
+    <path d="M75 390 Q80 355 70 330"/><circle cx="70" cy="326" r="6" fill="#FAD4C0" stroke="none"/>
+    <path d="M120 395 Q115 360 128 338"/><circle cx="128" cy="334" r="5" fill="#F5C96B" stroke="none"/>
+    <path d="M310 392 Q305 352 318 330"/><circle cx="318" cy="326" r="6" fill="#F7D6E0" stroke="none"/>
+  </g>
+  <text x="200" y="395" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#FDF8F2" opacity="0.85">Replace with your photo</text>
+</svg>
+

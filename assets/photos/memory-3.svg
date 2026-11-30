@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D8C8E8"/>
+      <stop offset="50%" stop-color="#F7D6E0"/>
+      <stop offset="100%" stop-color="#FDF8F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="420" fill="url(#bg3)"/>
+  <!-- Botanical wreath -->
+  <circle cx="200" cy="200" r="105" fill="none" stroke="#C98A9E" stroke-width="2" stroke-dasharray="6 6" opacity="0.6"/>
+  <circle cx="200" cy="200" r="85" fill="#FDF8F2" opacity="0.65"/>
+  <!-- Butterflies -->
+  <g transform="translate(175,180)" fill="#B56576" opacity="0.8">
+    <path d="M25 20 C5 0, 0 25, 25 30 C0 35, 10 55, 25 35 Z"/>
+    <path d="M25 20 C45 0, 50 25, 25 30 C50 35, 40 55, 25 35 Z" fill="#F5C96B" opacity="0.85"/>
+  </g>
+  <circle cx="120" cy="130" r="5" fill="#F5C96B" opacity="0.7"/>
+  <circle cx="290" cy="260" r="6" fill="#C98A9E" opacity="0.6"/>
+  <circle cx="275" cy="125" r="4" fill="#9E8FB2" opacity="0.7"/>
+  <text x="200" y="390" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#3E1F47" opacity="0.7">Replace with your photo</text>
+</svg>
+

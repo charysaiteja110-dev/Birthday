@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9E8FB2"/>
+      <stop offset="100%" stop-color="#D8C8E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="320" fill="url(#bg6)"/>
+  <circle cx="200" cy="145" r="65" fill="#FDF8F2" opacity="0.3"/>
+  <path d="M165 165 Q200 110 235 165" fill="none" stroke="#FDF8F2" stroke-width="3" opacity="0.8"/>
+  <circle cx="200" cy="120" r="10" fill="#F5C96B" opacity="0.9"/>
+  <text x="200" y="295" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#FDF8F2" opacity="0.85">Memory Frame</text>
+</svg>
+
